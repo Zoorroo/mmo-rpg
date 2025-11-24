@@ -6,6 +6,14 @@ const Personnage = bdd.define('Personnage',{
         type: DataTypes.STRING(50),
         allowNull: false
     },
+    joueurId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+       typeId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
     hp: {
         type: DataTypes.INTEGER,
         allowNull: false,

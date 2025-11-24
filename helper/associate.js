@@ -9,16 +9,14 @@ const RefreshToken = require("../module/refreshToken/refreshToken.model");
 const associate = async () => {
     
     // Nouvelles associations pour Personnage
-    await Personnage.belongsTo(User, {foreignKey: "userId"});
-    await User.hasMany(Personnage, {foreignKey: "userId"});
-
+  await Personnage.belongsTo(User, {foreignKey: "joueurId"});
+    await User.hasMany(Personnage, {foreignKey: "joueurId"});
+    
     await Personnage.belongsTo(TypePersonnage, {foreignKey: "typeId"});
     await TypePersonnage.hasMany(Personnage, {foreignKey: "typeId"});
-
     // Nouvelles associations pour Map (séparées)
-    await Case.belongsTo(Map, {foreignKey: "mapId"});
-    await Map.hasMany(Case, {foreignKey: "mapId", as: 'cases'});
-
+await User.belongsToMany(Role,{through: "user_has_role"});
+    await RefreshToken.belongsTo(User, {foreignKey: "userId"});
 
     await User.hasMany(Post, {foreignKey: "userId"});
 

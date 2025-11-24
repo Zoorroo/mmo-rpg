@@ -4,8 +4,6 @@ const personnageRouter = require('./module/personnage/personnage.route.js');
 const mapRouter = require('./module/map/map.route.js');
 //
 const userRouter = require('./module/user/user.route.js');
-const postRouter = require('./module/post/post.route.js');
-const commentRouter = require('./module/comment/comment.route.js');
 const authRouter = require('./module/auth/auth.route.js');
 const roleRouter = require('./module/role/role.route.js');
 const refreshRouter = require('./module/refreshToken/refreshToken.route.js');

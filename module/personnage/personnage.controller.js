@@ -1,4 +1,4 @@
-const User = require("../user/user.model");//user for now  BUT it WILL CHANGE TO JOUEUR
+const User = require("../user/user.model");
 const TypePersonnage = require("../typePersonnage/typePersonnage.model");
 const Personnage = require("./personnage.model");
 const {getSocket} = require('./personnage.socket');
@@ -7,7 +7,7 @@ exports.getAll = async (req, res) => {
     try {
         let personnageList = await Personnage.findAll({
             where: {
-                userId: req.token.id
+                joueurId: req.token.id
             },
             include: [{
                 model: TypePersonnage
@@ -39,7 +39,7 @@ exports.getById = async (req, res) => {
             return res.status(404).json({error: "Ce personnage n'existe pas"});
         }
         
-        if (personnage.userId !== req.token.id) {
+        if (personnage.joueurId !== req.token.id) {
             return res.status(403).json({error: "Vous n'avez pas accès à ce personnage"});
         }
         
@@ -61,7 +61,7 @@ exports.create = async (req, res) => {
         
         let personnage = await Personnage.create({
             nom: req.body.nom,
-            userId: req.token.id,
+            joueurId: req.token.id,
             typeId: req.body.typeId,
             hp: typePersonnage.bonusHP,
             att: typePersonnage.bonusAtt,
@@ -99,7 +99,7 @@ exports.gainXP = async (req, res) => {
             return res.status(404).json({error: "Ce personnage n'existe pas"});
         }
         
-        if (personnage.userId !== req.token.id) {
+        if (personnage.joueurId !== req.token.id) {
             return res.status(403).json({error: "Vous n'avez pas les droits pour ce personnage"});
         }
         
@@ -140,7 +140,7 @@ exports.updateStats = async (req, res) => {
             return res.status(404).json({error: "Ce personnage n'existe pas"});
         }
         
-        if (personnage.userId !== req.token.id) {
+        if (personnage.joueurId !== req.token.id) {
             return res.status(403).json({error: "Vous n'avez pas les droits pour ce personnage"});
         }
         
@@ -187,7 +187,7 @@ exports.update = async (req, res) => {
             return res.status(404).json({error: "Ce personnage n'existe pas"});
         }
         
-        if (personnage.userId !== req.token.id) {
+        if (personnage.joueurId !== req.token.id) {
             return res.status(403).json({error: "Vous n'avez pas les droits pour modifier ce personnage"});
         }
         
@@ -214,7 +214,7 @@ exports.delete = async (req, res) => {
             return res.status(404).json({error: "Ce personnage n'existe pas"});
         }
         
-        if (personnage.userId !== req.token.id) {
+        if (personnage.joueurId !== req.token.id) {
             return res.status(403).json({error: "Vous n'avez pas les droits pour supprimer ce personnage"});
         }
         
