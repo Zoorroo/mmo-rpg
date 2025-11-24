@@ -5,17 +5,8 @@ const Sort = require("./sort.model");
 
 exports.getAll = async (req, res) => {
     try {
-        let userList = await User.findAll({attributes: {exclude: ['password']}});
-        res.status(200).json(userList);
-    } catch (e) {
-        res.status(400).json(e.message);
-    }
-}
-
-exports.getAll = async (req, res) => {
-    try {
-        let userList = await User.findAll({attributes: {exclude: ['password']}});
-        res.status(200).json(userList);
+        let sortList = await Sort.findAll();
+        res.status(200).json(sortList);
     } catch (e) {
         res.status(400).json(e.message);
     }
@@ -23,13 +14,12 @@ exports.getAll = async (req, res) => {
 
 exports.getById = async (req, res) => {
     try {
-        let user = await User.findOne({
+        let sort = await Sort.findOne({
             where: {
                 id: req.params.id
-            },
-            include: [Post]
+            }
         });
-        res.status(200).json(user);
+        res.status(200).json(sort);
     } catch (e) {
         res.status(400).json(e.message);
     }
@@ -37,11 +27,14 @@ exports.getById = async (req, res) => {
 
 exports.create = async (req, res) => {
     try {
-        let user = await User.create({
-            email: req.body.email,
-            password: req.body.password
+        let sort = await Sort.create({
+            nom: req.body.nom,
+            description: req.body.description,
+            puissance: req.body.puissance,
+            type: req.body.type,
+            niveauMinimum: req.body.niveauMinimum
         });
-        res.status(201).json(user);
+        res.status(201).json(sort);
     } catch (e) {
         res.status(400).json(e.message);
     }
@@ -49,14 +42,31 @@ exports.create = async (req, res) => {
 
 exports.update = async (req, res) => {
     try {
-        let user = await User.update({
-            email: req.body.email
-        }, {
+        let sort = await Sort.findOne({
             where: {
                 id: req.params.id
             }
-        });
-        res.status(201).json(user);
+        })
+        if(!sort){
+            return res.status(404).json({error: "Ce sort n'existe pas"});
+        }
+        if(req.body.nom !== undefined){
+            sort.nom = req.body.nom;
+        }
+        if(req.body.description !== undefined){
+            sort.description = req.body.description;
+        }
+        if(req.body.puissance !== undefined){
+            sort.puissance = req.body.puissance;
+        }
+        if(req.body.type !== undefined){
+            sort.type= req.body.type;
+        }
+        if(req.body.niveauMinimum !== undefined){
+            sort.niveauMinimum = req.body.niveauMinimum;
+        }
+        await sort.save();
+        res.status(201).json(sort);
     } catch (e) {
         res.status(400).json(e.message);
     }
@@ -64,12 +74,12 @@ exports.update = async (req, res) => {
 
 exports.delete =  async (req, res) => {
     try {
-        let user = await User.destroy({
+        let sort = await Sort.destroy({
             where: {
                 id: req.params.id
             }
         });
-        res.status(200).json(user);
+        res.status(200).json(sort);
     } catch (e) {
         res.status(400).json(e.message);
     }
