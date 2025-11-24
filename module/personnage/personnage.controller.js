@@ -1,6 +1,30 @@
+<<<<<<< Updated upstream
 const TypePersonnage = require("../typePersonnage/typePersonnage.model");
+=======
+const TypePersonnage = require("../typePersonnage/typePersonnage.modele");
+>>>>>>> Stashed changes
 const Personnage = require("./personnage.model");
 const {getSocket} = require('./personnage.socket');
+
+const emitSafely = (event, payload) => {
+    try {
+        const io = getSocket();
+        io.emit(event, JSON.stringify(payload));
+    } catch (e) {
+        // socket non initialisé, ignorer
+    }
+};
+
+const distributeLevelUps = (personnage) => {
+    const pointsParNiveau = 5;
+    let seuil = personnage.niveau * 1000;
+    while (personnage.xp >= seuil) {
+        personnage.niveau += 1;
+        personnage.pointsDisponibles += pointsParNiveau;
+        personnage.xp -= seuil;
+        seuil = personnage.niveau * 1000;
+    }
+};
 
 exports.getAll = async (req, res) => {
     try {
@@ -9,7 +33,8 @@ exports.getAll = async (req, res) => {
                 joueurId: req.token.id
             },
             include: [{
-                model: TypePersonnage
+                model: TypePersonnage,
+                as: 'type'
             }]
         });
         res.status(200).json(personnageList);
@@ -25,12 +50,8 @@ exports.getById = async (req, res) => {
                 id: req.params.id
             },
             include: [{
-                model: User,
-                attributes: {
-                    exclude: ["password"]
-                }
-            }, {
-                model: TypePersonnage
+                model: TypePersonnage,
+                as: 'type'
             }]
         });
         
@@ -65,8 +86,12 @@ exports.create = async (req, res) => {
             hp: typePersonnage.bonusHP,
             att: typePersonnage.bonusAtt,
             def: typePersonnage.bonusDef,
+            xp: 0,
+            niveau: 1,
+            pointsDisponibles: 0,
             positionX: req.body.positionX || 0,
-            positionY: req.body.positionY || 0
+            positionY: req.body.positionY || 0,
+            inventaire: req.body.inventaire || []
         });
         
         personnage = await Personnage.findOne({
@@ -74,12 +99,12 @@ exports.create = async (req, res) => {
                 id: personnage.id
             },
             include: [{
-                model: TypePersonnage
+                model: TypePersonnage,
+                as: 'type'
             }]
         });
         
-        let io = getSocket();
-        io.emit('newPersonnage', JSON.stringify(personnage));
+        emitSafely('newPersonnage', personnage);
         res.status(201).json(personnage);
     } catch (e) {
         res.status(400).json(e.message);
@@ -102,22 +127,15 @@ exports.gainXP = async (req, res) => {
             return res.status(403).json({error: "Vous n'avez pas les droits pour ce personnage"});
         }
         
-        const xpGain = req.body.xp || 0;
+        const xpGain = Math.max(0, Number(req.body.xp) || 0);
         personnage.xp += xpGain;
-        
-        // Système de niveau - 1000 XP par niveau pour l'exemple
-        const xpPourNiveauSuivant = personnage.niveau * 1000;
-        if (personnage.xp >= xpPourNiveauSuivant) {
-            personnage.niveau += 1;
-            personnage.pointsDisponibles += 5; // 5 points par niveau
-            personnage.xp = personnage.xp - xpPourNiveauSuivant;
-            
-            let io = getSocket();
-            io.emit('levelUp', JSON.stringify({
+        distributeLevelUps(personnage);
+        if (xpGain > 0) {
+            emitSafely('levelUp', {
                 personnageId: personnage.id,
                 nouveauNiveau: personnage.niveau,
                 pointsDisponibles: personnage.pointsDisponibles
-            }));
+            });
         }
         
         await personnage.save();
@@ -223,8 +241,7 @@ exports.delete = async (req, res) => {
             }
         });
         
-        let io = getSocket();
-        io.emit('personnageDeleted', JSON.stringify({ id: req.params.id }));
+        emitSafely('personnageDeleted', { id: req.params.id });
         
         res.status(200).json({success: true});
     } catch (e) {

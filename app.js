@@ -1,36 +1,32 @@
 const express = require('express');
-//
-const personnageRouter = require('./module/personnage/personnage.route.js');
-const mapRouter = require('./module/map/map.route.js');
-//
-const authRouter = require('./module/auth/auth.route.js');
-const roleRouter = require('./module/role/role.route.js');
-const sortRouter = require('./module/sort/sort.route.js');
-const caseRouter = require('./module/case/case.route.js');
-const refreshRouter = require('./module/refreshToken/refreshToken.route.js');
-const app = express();
-const { connect } = require('./helper/connexion.js');
-const associate = require('./helper/associate.js');
-const auth = require('./module/auth/auth.middleware.js');
 const cors = require('cors');
+const morgan = require('morgan');
+const swaggerUi = require('swagger-ui-express');
 
-const launchBdd = async () => {
-    await connect();
-    await associate();
-}
-launchBdd();
+const joueurRouter = require('./module/joueur/joueur.route');
+const personnageRouter = require('./module/personnage/personnage.route');
+const typeRouter = require('./module/typePersonnage/typePersonnage.route');
+const sortRouter = require('./module/sort/sort.route');
+const mapRouter = require('./module/map/map.route');
+const caseRouter = require('./module/case/case.route');
+const swaggerSpec = require('./swagger');
 
-app.use(cors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
-}));
+const app = express();
 
+app.use(cors());
 app.use(express.json());
-app.use('/Sort', sortRouter);
-app.use('/Case', caseRouter);
-app.use('/Auth', authRouter);
-app.use('/Role', roleRouter);
-app.use('/Refresh', refreshRouter);
-app.use('/Personnage', auth, personnageRouter);
-app.use('/Map', mapRouter);
+app.use(morgan('dev'));
+
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/api/joueurs', joueurRouter);
+app.use('/api/personnages', personnageRouter);
+app.use('/api/types', typeRouter);
+app.use('/api/sorts', sortRouter);
+app.use('/api/maps', mapRouter);
+app.use('/api/cases', caseRouter);
+
+app.use((req, res) => {
+    res.status(404).json({ error: 'Route inconnue' });
+});
+
 module.exports = app;

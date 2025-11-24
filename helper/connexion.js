@@ -1,18 +1,31 @@
-const Sequelize = require('sequelize');
+const { Sequelize } = require('sequelize');
+const dotenv = require('dotenv');
 
-const bdd = new Sequelize("mmorpg","root","",{
-    dialect:"mysql",
-    host:"localhost",
-    port: 3306
+dotenv.config();
+
+const {
+    DB_HOST = 'localhost',
+    DB_PORT = 3306,
+    DB_NAME = 'mmorpg',
+    DB_USER = 'root',
+    DB_PASSWORD = ''
+} = process.env;
+
+const bdd = new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
+    dialect: 'mysql',
+    host: DB_HOST,
+    port: Number(DB_PORT),
+    logging: false
 });
 
-let connect = async () => { 
-    try{
+const connect = async () => {
+    try {
         await bdd.authenticate();
-        console.log('Connected to the database');
-    }catch(e){
-        console.error('Unable to connect to the database ' + e.message);
+        console.log('✅ Connexion MySQL établie');
+    } catch (e) {
+        console.error('❌ Impossible de se connecter à MySQL: ' + e.message);
+        throw e;
     }
-}
+};
 
-module.exports = {connect,bdd};
+module.exports = { connect, bdd };

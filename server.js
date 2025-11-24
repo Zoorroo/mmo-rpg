@@ -1,11 +1,25 @@
+require('dotenv').config();
 const http = require('http');
 const app = require('./app');
+const { connect } = require('./helper/connexion');
+const associate = require('./helper/associate');
+const { connect: connectSocket } = require('./module/personnage/personnage.socket');
 
 const server = http.createServer(app);
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-server.on('listening',() => {
-    console.log('Server listening on port ' + PORT);
-});
+const boot = async () => {
+    try {
+        await connect();
+        await associate();
+        connectSocket(server);
+        server.listen(PORT, () => {
+            console.log(`🚀 Serveur en écoute sur le port ${PORT}`);
+        });
+    } catch (error) {
+        console.error('Impossible de démarrer le serveur', error);
+        process.exit(1);
+    }
+};
 
-server.listen(PORT);    
+boot();
