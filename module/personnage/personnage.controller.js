@@ -1,8 +1,4 @@
-<<<<<<< Updated upstream
-const TypePersonnage = require("../typePersonnage/typePersonnage.model");
-=======
 const TypePersonnage = require("../typePersonnage/typePersonnage.modele");
->>>>>>> Stashed changes
 const Personnage = require("./personnage.model");
 const {getSocket} = require('./personnage.socket');
 
