@@ -3,7 +3,7 @@ const {bdd} = require('../../helper/connexion.js');
 
 const Case = bdd.define('case',{
     mapId: {
-        
+        type: DataTypes.NUMBER
     },
     x: {
         type: DataTypes.NUMBER,
