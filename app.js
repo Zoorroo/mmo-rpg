@@ -28,11 +28,8 @@ app.use(cors({
 
 app.use(express.json());
 app.use('/User', userRouter);
-<<<<<<< HEAD
 app.use('/Sort', sortRouter);
 app.use('/Case', caseRouter);
-=======
->>>>>>> origin/main
 app.use('/Auth', authRouter);
 app.use('/Role', roleRouter);
 app.use('/Refresh', refreshRouter);
