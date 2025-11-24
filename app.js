@@ -3,7 +3,6 @@ const express = require('express');
 const personnageRouter = require('./module/personnage/personnage.route.js');
 const mapRouter = require('./module/map/map.route.js');
 //
-const userRouter = require('./module/user/user.route.js');
 const authRouter = require('./module/auth/auth.route.js');
 const roleRouter = require('./module/role/role.route.js');
 const sortRouter = require('./module/sort/sort.route.js');
@@ -27,7 +26,6 @@ app.use(cors({
 }));
 
 app.use(express.json());
-app.use('/User', userRouter);
 app.use('/Sort', sortRouter);
 app.use('/Case', caseRouter);
 app.use('/Auth', authRouter);
