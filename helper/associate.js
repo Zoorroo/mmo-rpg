@@ -6,8 +6,7 @@ const Joueur = require("../module/joueur/joueur.modele");
 const Personnage = require("../module/personnage/personnage.modele");
 const TypePersonnage = require("../module/typePersonnage/typePersonnage.modele");
  
- const associate = async () => {
-
+const associate = async () => {
     await User.belongsToMany(Role, { through: "user_has_role" });
     await RefreshToken.belongsTo(User, { foreignKey: "userId" });
     await Personnage.belongsTo(Joueur, { foreignKey: "playerId", onDelete: "CASCADE" });
