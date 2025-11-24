@@ -1,6 +1,6 @@
 const Sequelize = require('sequelize');
 
-const bdd = new Sequelize("4IW-nodejs","root","",{
+const bdd = new Sequelize("TP-MMO","root","",{
     dialect:"mysql",
     host:"localhost",
     port: 3306
