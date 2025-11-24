@@ -1,4 +1,3 @@
-const Post = require("../post/post.model");
 const Role = require("./role.model")
 
 exports.getAll = async (req, res) => {
