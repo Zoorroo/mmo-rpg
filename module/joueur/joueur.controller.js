@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Op } = require('sequelize');
-const Joueur = require('./joueur.modele');
+const Joueur = require('./joueur.model');
 const Personnage = require('../personnage/personnage.model');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';

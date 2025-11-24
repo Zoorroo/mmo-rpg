@@ -1,7 +1,7 @@
 const { bdd } = require('./connexion');
-const Joueur = require('../module/joueur/joueur.modele');
+const Joueur = require('../module/joueur/joueur.model');
 const Personnage = require('../module/personnage/personnage.model');
-const TypePersonnage = require('../module/typePersonnage/typePersonnage.modele');
+const TypePersonnage = require('../module/typePersonnage/typePersonnage.model');
 const Sort = require('../module/sort/sort.model');
 const Map = require('../module/map/map.model');
 const Case = require('../module/case/case.model');
