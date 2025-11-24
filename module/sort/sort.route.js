@@ -4,11 +4,12 @@ const auth = require('../auth/auth.middleware');
 const hasRole = require('../role/hasRole.middleware');
 const router = express.Router();
 
-router.use(auth);
 router.get('/', auth, hasRole('ADM'), sortController.getAll);
 router.get('/:id', auth, hasRole('ADM'), sortController.getById);
 router.post('/', auth, hasRole('ADM'), sortController.create);
 router.put('/:id', auth, hasRole('ADM'), sortController.update);
 router.delete('/:id', auth, hasRole('ADM'), sortController.delete);
+
+router.get('/', auth);
 
 module.exports = router;
