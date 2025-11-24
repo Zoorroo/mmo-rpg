@@ -1,4 +1,3 @@
-const User = require("../module/user/user.model");
 const Sort = require("../module/sort/sort.model");
 const Case = require("../module/case/case.model");
 const Role = require("../module/role/role.model");
@@ -9,11 +8,6 @@ const TypePersonnage = require("../module/typePersonnage/typePersonnage.modele")
  
  const associate = async () => {
 
-
-    await Post.belongsTo(User, { foreignKey: "userId" });
-    await User.hasMany(Post, { foreignKey: "userId" });
-    await Comment.belongsTo(User, { foreignKey: "userId" });
-    await Post.hasMany(Comment, { foreignKey: "postId" });
     await User.belongsToMany(Role, { through: "user_has_role" });
     await RefreshToken.belongsTo(User, { foreignKey: "userId" });
     await Personnage.belongsTo(Joueur, { foreignKey: "playerId", onDelete: "CASCADE" });
