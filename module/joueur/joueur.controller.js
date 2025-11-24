@@ -1,16 +1,11 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Op } = require('sequelize');
-<<<<<<< Updated upstream:module/joueur/joueur.controller.js
-const Joueur = require('./joueur.model');
-const Personnage = require('../personnage/personnage.model');
-=======
 const Joueur = require('./joueur.modele');
 const Personnage = require('../personnage/personnage.model');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '1h';
->>>>>>> Stashed changes:module/joueur/joueur.controleur.js
 
 const nettoyerJoueur = (joueur) => {
     if (!joueur) {
