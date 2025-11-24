@@ -1,12 +1,12 @@
 const Sequelize = require('sequelize');
 
-const bdd = new Sequelize("4IW-nodejs","root","",{
+const bdd = new Sequelize("mmorpg","root","",{
     dialect:"mysql",
     host:"localhost",
     port: 3306
 });
 
-let connect = async () => {
+let connect = async () => { 
     try{
         await bdd.authenticate();
         console.log('Connected to the database');
