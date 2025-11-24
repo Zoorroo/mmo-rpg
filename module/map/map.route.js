@@ -1,6 +1,6 @@
 const express = require('express');
 const mapController = require('./map.controller.js');
-const hasRole = require('./hasRole.middleware.js');
+const hasRole = require('../role/hasRole.middleware.js');
 const router = express.Router();
 
 // Routes admin seulement pour les maps
