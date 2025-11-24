@@ -4,7 +4,7 @@ const Role = require("../module/role/role.model");
 const RefreshToken = require("../module/refreshToken/refreshToken.model");
 const Joueur = require("../module/joueur/joueur.modele");
 const Personnage = require("../module/personnage/personnage.modele");
-const TypePersonnage = require("../module/typePersonnage/typePersonnage.modele");
+const TypePersonnage = require("../module/typePersonnage/typePersonnage.model");
  
 const associate = async () => {
     await User.belongsToMany(Role, { through: "user_has_role" });
