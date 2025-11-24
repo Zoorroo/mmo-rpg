@@ -8,6 +8,7 @@ const RefreshToken = require("../module/refreshToken/refreshToken.model");
 const associate = async () => {
     await User.hasMany(Post, {foreignKey: "userId"});
     await User.belongsToMany(Role,{through: "user_has_role"});
+    // TODO add relation case belongsTO Map fk mapId
     await RefreshToken.belongsTo(User, {foreignKey: "userId"});
 }
 
