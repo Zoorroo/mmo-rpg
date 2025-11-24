@@ -1,7 +1,5 @@
 const Sort = require("./sort.model");
 
-
-
 exports.getAll = async (req, res) => {
     try {
         let sortList = await Sort.findAll();

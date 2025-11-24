@@ -1,5 +1,5 @@
 const Role = require("../role/role.model");
-const User = require("../user/user.model");
+const User = require("../joueur/joueur.model");
 const { generateRefreshToken } = require("./refreshToken.helper");
 const RefreshToken = require("./refreshToken.model"); 
 const jwt = require('jsonwebtoken');

@@ -1,5 +1,5 @@
 const bcrypt = require('bcryptjs');
-const User = require('../user/user.model');
+const User = require('../joueur/joueur.model.js');
 const jwt = require('jsonwebtoken');
 const Role = require('../role/role.model');
 const { generateRefreshToken } = require('../refreshToken/refreshToken.helper');

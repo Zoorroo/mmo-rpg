@@ -3,7 +3,7 @@ const Sort = require("../module/sort/sort.model");
 const Case = require("../module/case/case.model");
 const Role = require("../module/role/role.model");
 const RefreshToken = require("../module/refreshToken/refreshToken.model");
-const Joueur = require("../module/joueur/joueur.modele");
+const Joueur = require("../module/joueur/joueur.model");
 const Personnage = require("../module/personnage/personnage.model");
 const TypePersonnage = require("../module/typePersonnage/typePersonnage.model");
  

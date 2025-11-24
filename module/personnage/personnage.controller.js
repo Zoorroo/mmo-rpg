@@ -1,4 +1,3 @@
-const User = require("../user/user.model");
 const TypePersonnage = require("../typePersonnage/typePersonnage.model");
 const Personnage = require("./personnage.model");
 const {getSocket} = require('./personnage.socket');
