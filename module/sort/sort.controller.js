@@ -1,4 +1,7 @@
-const Sort = require("./sort.model");
+const Sort = require('./sort.model');
+const Personnage = require('../personnage/personnage.model');
+
+
 
 exports.getAll = async (req, res) => {
     try {
@@ -7,7 +10,7 @@ exports.getAll = async (req, res) => {
     } catch (e) {
         res.status(400).json(e.message);
     }
-}
+};
 
 exports.getById = async (req, res) => {
     try {
@@ -16,11 +19,14 @@ exports.getById = async (req, res) => {
                 id: req.params.id
             }
         });
+        if (!sort) {
+            return res.status(404).json({ error: "Ce sort n'existe pas" });
+        }
         res.status(200).json(sort);
     } catch (e) {
         res.status(400).json(e.message);
     }
-}
+};
 
 exports.create = async (req, res) => {
     try {
@@ -35,7 +41,7 @@ exports.create = async (req, res) => {
     } catch (e) {
         res.status(400).json(e.message);
     }
-}
+};
 
 exports.update = async (req, res) => {
     try {
@@ -43,7 +49,7 @@ exports.update = async (req, res) => {
             where: {
                 id: req.params.id
             }
-        })
+        });
         if(!sort){
             return res.status(404).json({error: "Ce sort n'existe pas"});
         }
@@ -67,17 +73,21 @@ exports.update = async (req, res) => {
     } catch (e) {
         res.status(400).json(e.message);
     }
-}
+};
 
 exports.delete =  async (req, res) => {
     try {
-        let sort = await Sort.destroy({
+        let deleted = await Sort.destroy({
             where: {
                 id: req.params.id
             }
         });
-        res.status(200).json(sort);
+        if (!deleted) {
+            return res.status(404).json({ error: "Ce sort n'existe pas" });
+        }
+        res.status(204).send();
     } catch (e) {
         res.status(400).json(e.message);
     }
-}
+};
+

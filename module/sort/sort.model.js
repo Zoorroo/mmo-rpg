@@ -1,23 +1,29 @@
-const {DataTypes} = require('sequelize');
-const {bdd} = require('./../../helper/connexion.js');
+const { DataTypes } = require('sequelize');
+const { bdd } = require('../../helper/connexion');
 
-const Sort = bdd.define('Sort',{
+const Sort = bdd.define('Sort', {
     nom: {
-        type: DataTypes.STRING(255),
+        type: DataTypes.STRING(100),
+        allowNull: false,
         unique: true
     },
     description: {
-        type: DataTypes.TEXT
+        type: DataTypes.TEXT,
+        allowNull: true
     },
     puissance: {
-        type: DataTypes.NUMBER
+        type: DataTypes.INTEGER,
+        allowNull: false
     },
     type: {
-        type: DataTypes.STRING(255)
+        type: DataTypes.STRING(50),
+        allowNull: false
     },
     niveauMinimum: {
-        type: DataTypes.NUMBER
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 1
     }
-})
+});
 
 module.exports = Sort;
