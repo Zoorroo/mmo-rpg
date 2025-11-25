@@ -10,6 +10,8 @@ router.post('/', auth, hasRole('ADM'), sortController.create);
 router.put('/:id', auth, hasRole('ADM'), sortController.update);
 router.delete('/:id', auth, hasRole('ADM'), sortController.delete);
 
-router.get('/', auth);
+// Routes de combat (accessibles aux joueurs authentifiés)
+router.post('/lancer', auth, sortController.lancerSort);
+router.post('/finCombat', auth, sortController.finCombat);
 
 module.exports = router;
