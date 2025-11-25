@@ -13,7 +13,7 @@ const boot = async () => {
         await associate();
         connectSocket(server);
         server.listen(PORT, () => {
-            console.log(`🚀 Serveur en écoute sur le port ${PORT}`);
+            console.log(`Serveur en écoute sur le port ${PORT}`);
         });
     } catch (error) {
         console.error('Impossible de démarrer le serveur', error);

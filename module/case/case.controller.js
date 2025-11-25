@@ -29,7 +29,8 @@ exports.create = async (req, res) => {
             x: req.body.x,
             y: req.body.y,
             typeTerrain: req.body.typeTerrain,
-            bloquante: req.body.bloquante
+            bloquante: req.body.bloquante,
+            options: req.body.options || null
         });
         res.status(201).json(case_);
     } catch (e) {
@@ -62,7 +63,10 @@ exports.update = async (req, res) => {
         if(req.body.bloquante !== undefined){
             case_.bloquante = req.body.bloquante;
         }
-        await sort.save();
+        if(req.body.options !== undefined){
+            case_.options = req.body.options;
+        }
+        await case_.save();
         res.status(201).json(case_);
     } catch (e) {
         res.status(400).json(e.message);

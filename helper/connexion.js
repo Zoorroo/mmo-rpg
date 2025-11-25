@@ -21,9 +21,9 @@ const bdd = new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
 const connect = async () => {
     try {
         await bdd.authenticate();
-        console.log('✅ Connexion MySQL établie');
+        console.log('Connexion MySQL établie');
     } catch (e) {
-        console.error('❌ Impossible de se connecter à MySQL: ' + e.message);
+        console.error('Impossible de se connecter à MySQL: ' + e.message);
         throw e;
     }
 };
