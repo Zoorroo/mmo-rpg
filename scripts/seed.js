@@ -2,7 +2,11 @@ require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const { connect } = require('../helper/connexion');
 const associate = require('../helper/associate');
+<<<<<<< Updated upstream
 const Joueur = require('../module/joueur/joueur.model');
+=======
+const Joueur = require('../module/joueur/joueur.modele');
+>>>>>>> Stashed changes
 const TypePersonnage = require('../module/typePersonnage/typePersonnage.modele');
 const Map = require('../module/map/map.model');
 const Case = require('../module/case/case.model');
@@ -11,8 +15,13 @@ const seed = async () => {
     await connect();
     await associate();
 
+<<<<<<< Updated upstream
     const adminEmail = process.env.ADMIN_DEFAULT_EMAIL || 'admin@exemple.com';
     const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD || 'changemoi123!';
+=======
+    const adminEmail = process.env.ADMIN_DEFAULT_EMAIL || 'admin@example.com';
+    const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD || 'ChangeMe123!';
+>>>>>>> Stashed changes
 
     await Joueur.findOrCreate({
         where: { email: adminEmail },
@@ -64,6 +73,7 @@ const seed = async () => {
         await Case.bulkCreate(cases);
     }
 
+<<<<<<< Updated upstream
     console.log('Seed terminé');
 };
 
@@ -77,3 +87,15 @@ if (require.main === module) {
 }
 
 module.exports = seed;
+=======
+    console.log('✅ Seed terminé');
+};
+
+seed()
+    .then(() => process.exit(0))
+    .catch((err) => {
+        console.error('❌ Seed échoué', err);
+        process.exit(1);
+    });
+
+>>>>>>> Stashed changes
