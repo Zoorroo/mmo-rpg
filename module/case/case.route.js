@@ -1,6 +1,7 @@
 const express = require('express');
 const auth = require('../auth/auth.middleware');
 const hasRole = require('../role/hasRole.middleware');
+const admin = require('../../middleware/admin');
 const caseController = require('./case.controller');
 
 const router = express.Router();

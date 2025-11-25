@@ -1,13 +1,7 @@
 const { bdd } = require('./connexion');
-<<<<<<< Updated upstream
 const Joueur = require('../module/joueur/joueur.model');
 const Personnage = require('../module/personnage/personnage.model');
 const TypePersonnage = require('../module/typePersonnage/typePersonnage.model');
-=======
-const Joueur = require('../module/joueur/joueur.modele');
-const Personnage = require('../module/personnage/personnage.model');
-const TypePersonnage = require('../module/typePersonnage/typePersonnage.modele');
->>>>>>> Stashed changes
 const Sort = require('../module/sort/sort.model');
 const Map = require('../module/map/map.model');
 const Case = require('../module/case/case.model');
@@ -44,10 +38,6 @@ const associate = async () => {
         as: 'map'
     });
 
-<<<<<<< Updated upstream
-=======
-    // Table de liaison facultative: sorts appris par un personnage
->>>>>>> Stashed changes
     Personnage.belongsToMany(Sort, {
         through: 'personnage_sort',
         as: 'sorts'
