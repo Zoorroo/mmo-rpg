@@ -1,9 +1,5 @@
 const Sort = require('./sort.model');
 const Personnage = require('../personnage/personnage.model');
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
 
 const applyLeveling = (personnage) => {
     const pointsParNiveau = 5;
@@ -105,62 +101,3 @@ exports.delete =  async (req, res) => {
     }
 };
 
-<<<<<<< Updated upstream
-=======
-exports.launchSpell = async (req, res) => {
-    try {
-        const sort = await Sort.findByPk(req.params.id);
-        if (!sort) {
-            return res.status(404).json({ error: "Ce sort n'existe pas" });
-        }
-        const personnage = await Personnage.findByPk(req.body.personnageId);
-        if (!personnage || personnage.joueurId !== req.token.id) {
-            return res.status(403).json({ error: "Personnage invalide" });
-        }
-        if (personnage.niveau < sort.niveauMinimum) {
-            return res.status(400).json({ error: "Niveau insuffisant pour ce sort" });
-        }
-        const bonusAtt = Number(req.body.bonusAtt) || 0;
-        const cibleDefense = Number(req.body.cibleDefense) || 0;
-        const base = personnage.att + sort.puissance + bonusAtt;
-        const degats = Math.max(0, base - cibleDefense);
-
-        res.status(200).json({
-            sort: sort.nom,
-            type: sort.type,
-            degats
-        });
-    } catch (e) {
-        res.status(400).json(e.message);
-    }
-};
-
-exports.resolveFight = async (req, res) => {
-    try {
-        const { personnageId, resultat, xpGagne = 0, hpPerdus = 0 } = req.body;
-        const personnage = await Personnage.findByPk(personnageId);
-        if (!personnage || personnage.joueurId !== req.token.id) {
-            return res.status(403).json({ error: "Personnage invalide" });
-        }
-
-        if (!['victoire', 'defaite'].includes(resultat)) {
-            return res.status(400).json({ error: "Résultat invalide" });
-        }
-
-        const xp = Math.max(0, Number(xpGagne) || 0);
-        const pertes = Math.max(0, Number(hpPerdus) || 0);
-
-        personnage.xp += xp;
-        personnage.hp = Math.max(0, personnage.hp - pertes);
-        applyLeveling(personnage);
-        await personnage.save();
-
-        res.status(200).json({
-            resultat,
-            personnage
-        });
-    } catch (e) {
-        res.status(400).json(e.message);
-    }
-};
->>>>>>> Stashed changes

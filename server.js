@@ -14,11 +14,7 @@ const boot = async () => {
         await associate();
         connectSocket(server);
         server.listen(PORT, () => {
-<<<<<<< Updated upstream
             console.log(`Serveur en écoute sur le port ${PORT}`);
-=======
-            console.log(`🚀 Serveur en écoute sur le port ${PORT}`);
->>>>>>> Stashed changes
         });
     } catch (error) {
         console.error('Impossible de démarrer le serveur', error);
@@ -26,8 +22,4 @@ const boot = async () => {
     }
 };
 
-<<<<<<< Updated upstream
 boot();
-=======
-boot();
->>>>>>> Stashed changes

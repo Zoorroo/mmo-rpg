@@ -1,4 +1,4 @@
-const TypePersonnage = require("../typePersonnage/typePersonnage.modele");
+const TypePersonnage = require("../typePersonnage/typePersonnage.model");
 const Personnage = require("./personnage.model");
 const {getSocket} = require('./personnage.socket');
 

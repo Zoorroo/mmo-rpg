@@ -1,11 +1,7 @@
 const express = require('express');
 const auth = require('../auth/auth.middleware');
 const admin = require('../../middleware/admin');
-<<<<<<< Updated upstream
 const controller = require('./typePersonnage.controller');
-=======
-const controller = require('./typePersonnage.controleur');
->>>>>>> Stashed changes
 
 const router = express.Router();
 

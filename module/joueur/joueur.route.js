@@ -1,10 +1,6 @@
 const express = require('express');
 const auth = require('../auth/auth.middleware');
-<<<<<<< Updated upstream
 const joueurController = require('./joueur.controller');
-=======
-const joueurController = require('./joueur.controleur');
->>>>>>> Stashed changes
 
 const router = express.Router();
 

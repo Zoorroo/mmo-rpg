@@ -1,4 +1,4 @@
-const TypePersonnage = require('./typePersonnage.modele');
+const TypePersonnage = require('./typePersonnage.model');
 
 const nettoyerEntier = (valeur) => {
     if (valeur === undefined) return undefined;
