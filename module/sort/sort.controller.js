@@ -16,6 +16,7 @@ const applyLeveling = (personnage) => {
     }
 };
 
+
 exports.getAll = async (req, res) => {
     try {
         let sortList = await Sort.findAll();

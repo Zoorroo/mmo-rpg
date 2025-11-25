@@ -1,15 +1,14 @@
 const express = require('express');
 const auth = require('../auth/auth.middleware');
-const admin = require('../../middleware/admin');
+const hasRole = require('../role/hasRole.middleware');
 const caseController = require('./case.controller');
 
 const router = express.Router();
 
-router.use(auth);
-router.get('/', caseController.getAll);
-router.get('/:id', caseController.getById);
-router.post('/', admin, caseController.create);
-router.put('/:id', admin, caseController.update);
-router.delete('/:id', admin, caseController.delete);
+router.get('/', auth, hasRole('ADM'), caseController.getAll);
+router.get('/:id', auth, hasRole('ADM'), caseController.getById);
+router.post('/', auth, hasRole('ADM'), admin, caseController.create);
+router.put('/:id', auth, hasRole('ADM'), admin, caseController.update);
+router.delete('/:id', auth, hasRole('ADM'), admin, caseController.delete);
 
 module.exports = router;

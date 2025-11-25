@@ -5,7 +5,6 @@ const auth = require('../auth/auth.middleware');
 const hasRole = require('../role/hasRole.middleware');
 const router = express.Router();
 
-router.use(auth);
 router.get('/', auth, hasRole('ADM'), sortController.getAll);
 router.get('/:id', auth, hasRole('ADM'), sortController.getById);
 router.post('/', auth, hasRole('ADM'), sortController.create);
@@ -26,5 +25,7 @@ router.delete('/:id', admin, sortController.delete);
 router.post('/:id/lancer', sortController.launchSpell);
 router.post('/combat/fin', sortController.resolveFight);
 >>>>>>> Stashed changes
+
+router.get('/', auth);
 
 module.exports = router;
