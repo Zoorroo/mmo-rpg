@@ -54,10 +54,8 @@ const Personnage = bdd.define('Personnage',{
         allowNull: false,
         defaultValue: 0
     },
-    inventaire: {
-        type: DataTypes.JSON,
-        allowNull: true
-    }
+    
 })
+ 
 
 module.exports = Personnage;

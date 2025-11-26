@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 const { connect } = require('../helper/connexion');
 const associate = require('../helper/associate');
 const Joueur = require('../module/joueur/joueur.model');
-const TypePersonnage = require('../module/typePersonnage/typePersonnage.modele');
+const TypePersonnage = require('../module/typePersonnage/typePersonnage.model');
 const Map = require('../module/map/map.model');
 const Case = require('../module/case/case.model');
 
