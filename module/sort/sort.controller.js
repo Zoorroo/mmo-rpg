@@ -138,3 +138,28 @@ exports.lancerSort = async (req, res) => {
         res.status(400).json({ error: e.message });
     }
 }
+
+exports.finCombat = async (req, res) => {
+    try {
+        const { vainqueurId, experienceGagnee } = req.body;
+        
+        if (!vainqueurId) {
+            return res.status(400).json({ error: "vainqueurId requis" });
+        }
+        
+        const vainqueur = await Personnage.findByPk(vainqueurId);
+        if (!vainqueur) {
+            return res.status(404).json({ error: "Personnage non trouvé" });
+        }
+        
+        const xp = experienceGagnee || 100;
+        vainqueur.xp += xp;
+        
+        applyLeveling(vainqueur);
+        await vainqueur.save();
+        
+        res.status(200).json({ success: true });
+    } catch (e) {
+        res.status(400).json({ error: e.message });
+    }
+}
