@@ -12,6 +12,6 @@ router.delete('/:id', auth, hasRole('ADM'), sortController.delete);
 
 // Routes de combat (accessibles aux joueurs authentifiés)
 router.post('/lancer', auth, sortController.lancerSort);
-router.post('/finCombat', auth, sortController.finCombat);
+//router.post('/finCombat', auth, sortController.finCombat);
 
 module.exports = router;

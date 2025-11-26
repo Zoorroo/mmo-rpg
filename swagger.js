@@ -141,8 +141,22 @@ module.exports = {
                 responses: { 200: { description: 'Résultat' } }
             }
         },
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
+        //sort
+        '/api/sorts/{id}/lancer': {
+            post: {
+                summary: 'Lancer un sort',
+                tags: ['Combats'],
+                parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+                responses: { 200: { description: 'Dégâts calculés' } }
+            }
+        },
+        '/api/sorts/combat/fin': {
+            post: {
+                summary: 'Fin de combat',
+                tags: ['Combats'],
+                responses: { 200: { description: 'Résultat' } }
+            }
+        },
         // MAP CRUD 
         '/api/maps': {
             get: {
@@ -150,12 +164,6 @@ module.exports = {
                 tags: ['Maps'],
                 responses: { 200: { description: 'OK' } }
             },
-=======
-        '/api/maps': {
->>>>>>> Stashed changes
-=======
-        '/api/maps': {
->>>>>>> Stashed changes
             post: {
                 summary: 'Créer une carte',
                 tags: ['Maps'],
@@ -163,8 +171,6 @@ module.exports = {
                     required: true,
                     content: {
                         'application/json': {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
                             schema: { $ref: '#/components/schemas/MapInput' }
                         }
                     }
@@ -198,54 +204,7 @@ module.exports = {
                 tags: ['Maps'],
                 parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
                 responses: { 200: { description: 'Supprimé' } }
-=======
-                            schema: {
-                                type: 'object',
-                                required: ['nom', 'largeur', 'hauteur'],
-                                properties: {
-                                    nom: { type: 'string' },
-                                    largeur: { type: 'integer', minimum: 1 },
-                                    hauteur: { type: 'integer', minimum: 1 },
-                                    description: { type: 'string', nullable: true }
-                                }
-                            }
-                        }
-                    }
-                },
-                responses: {
-                    201: { description: 'Carte créée' },
-                    400: { description: 'Requête invalide' },
-                    403: { description: 'Réservé aux administrateurs' }
-                }
->>>>>>> Stashed changes
             }
         }
     }
 };
-<<<<<<< Updated upstream
-=======
-                            schema: {
-                                type: 'object',
-                                required: ['nom', 'largeur', 'hauteur'],
-                                properties: {
-                                    nom: { type: 'string' },
-                                    largeur: { type: 'integer', minimum: 1 },
-                                    hauteur: { type: 'integer', minimum: 1 },
-                                    description: { type: 'string', nullable: true }
-                                }
-                            }
-                        }
-                    }
-                },
-                responses: {
-                    201: { description: 'Carte créée' },
-                    400: { description: 'Requête invalide' },
-                    403: { description: 'Réservé aux administrateurs' }
-                }
-            }
-        }
-    }
-};
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
