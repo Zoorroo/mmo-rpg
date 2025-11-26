@@ -142,6 +142,7 @@ module.exports = {
             }
         },
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         // MAP CRUD 
         '/api/maps': {
             get: {
@@ -152,6 +153,9 @@ module.exports = {
 =======
         '/api/maps': {
 >>>>>>> Stashed changes
+=======
+        '/api/maps': {
+>>>>>>> Stashed changes
             post: {
                 summary: 'Créer une carte',
                 tags: ['Maps'],
@@ -159,6 +163,7 @@ module.exports = {
                     required: true,
                     content: {
                         'application/json': {
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
                             schema: { $ref: '#/components/schemas/MapInput' }
                         }
@@ -193,10 +198,31 @@ module.exports = {
                 tags: ['Maps'],
                 parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
                 responses: { 200: { description: 'Supprimé' } }
+=======
+                            schema: {
+                                type: 'object',
+                                required: ['nom', 'largeur', 'hauteur'],
+                                properties: {
+                                    nom: { type: 'string' },
+                                    largeur: { type: 'integer', minimum: 1 },
+                                    hauteur: { type: 'integer', minimum: 1 },
+                                    description: { type: 'string', nullable: true }
+                                }
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    201: { description: 'Carte créée' },
+                    400: { description: 'Requête invalide' },
+                    403: { description: 'Réservé aux administrateurs' }
+                }
+>>>>>>> Stashed changes
             }
         }
     }
 };
+<<<<<<< Updated upstream
 =======
                             schema: {
                                 type: 'object',
@@ -220,4 +246,6 @@ module.exports = {
         }
     }
 };
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
