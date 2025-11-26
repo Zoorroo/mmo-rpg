@@ -130,32 +130,10 @@ exports.lancerSort = async (req, res) => {
         const facteurAleatoire = Math.random() * 0.4 + 0.8;
         const degatsFinaux = Math.round(degatsBase * facteurAleatoire);
         
-        const nouveauxPV = Math.max(0, cible.pv - degatsFinaux);
-        await cible.update({ pv: nouveauxPV });
+        const nouveauxHP = Math.max(0, cible.hp - degatsFinaux);
+        await cible.update({ hp: nouveauxHP });
         
-        const resultat = {
-            sort: {
-                id: sort.id,
-                nom: sort.nom,
-                type: sort.type
-            },
-            utilisateur: {
-                id: utilisateur.id,
-                nom: utilisateur.nom,
-                niveau: utilisateur.niveau
-            },
-            cible: {
-                id: cible.id,
-                nom: cible.nom,
-                pvAvant: cible.pv,
-                pvApres: nouveauxPV
-            },
-            degats: degatsFinaux,
-            cibleEliminee: nouveauxPV <= 0,
-            timestamp: new Date()
-        };
-        
-        res.status(200).json(resultat);
+        res.status(200).json({ success: true });
     } catch (e) {
         res.status(400).json({ error: e.message });
     }
