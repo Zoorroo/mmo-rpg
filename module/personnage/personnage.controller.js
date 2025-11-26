@@ -1,6 +1,24 @@
 const TypePersonnage = require("../typePersonnage/typePersonnage.model");
+const { Inventaire, InventaireItem } = require('../inventaire/inventaire.model');
 const Personnage = require("./personnage.model");
 const {getSocket} = require('./personnage.socket');
+
+const PERSONNAGE_INCLUDE = [
+  {
+    model: TypePersonnage,
+    as: "type",
+  },
+  {
+    model: Inventaire,
+    as: "inventaire",
+    include: [
+      {
+        model: InventaireItem,
+        as: "items",
+      },
+    ],
+  },
+];
 
 const emitSafely = (event, payload) => {
     try {
@@ -28,10 +46,7 @@ exports.getAll = async (req, res) => {
             where: {
                 joueurId: req.token.id
             },
-            include: [{
-                model: TypePersonnage,
-                as: 'type'
-            }]
+            include: PERSONNAGE_INCLUDE,
         });
         res.status(200).json(personnageList);
     } catch (e) {
@@ -45,10 +60,7 @@ exports.getById = async (req, res) => {
             where: {
                 id: req.params.id
             },
-            include: [{
-                model: TypePersonnage,
-                as: 'type'
-            }]
+            include: PERSONNAGE_INCLUDE,
         });
         
         if (!personnage) {
@@ -87,19 +99,22 @@ exports.create = async (req, res) => {
             pointsDisponibles: 0,
             positionX: req.body.positionX || 0,
             positionY: req.body.positionY || 0,
-            inventaire: req.body.inventaire || []
+
+        });
+
+        await Inventaire.findOrCreate({
+        where: { personnageId: personnage.id },
+        defaults: {
+        personnageId: personnage.id,
+        slotsMax: 5
+        }
         });
         
         personnage = await Personnage.findOne({
-            where: {
-                id: personnage.id
-            },
-            include: [{
-                model: TypePersonnage,
-                as: 'type'
-            }]
+        where: { id: personnage.id },
+        include: PERSONNAGE_INCLUDE,
         });
-        
+
         emitSafely('newPersonnage', personnage);
         res.status(201).json(personnage);
     } catch (e) {
