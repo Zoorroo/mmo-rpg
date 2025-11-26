@@ -18,6 +18,39 @@ module.exports = {
                 scheme: 'bearer',
                 bearerFormat: 'JWT'
             }
+        },
+        schemas: {
+            Map: {
+                type: 'object',
+                properties: {
+                    id: { type: 'integer' },
+                    nom: { type: 'string', maxLength: 100 },
+                    largeur: { type: 'integer' },
+                    hauteur: { type: 'integer' },
+                    description: { type: 'string' },
+                    createdAt: { type: 'string', format: 'date-time' },
+                    updatedAt: { type: 'string', format: 'date-time' }
+                }
+            },
+            MapInput: {
+                type: 'object',
+                required: ['nom', 'largeur', 'hauteur'],
+                properties: {
+                    nom: { type: 'string', maxLength: 100, example: 'Forest Map' },
+                    largeur: { type: 'integer', minimum: 1, example: 20 },
+                    hauteur: { type: 'integer', minimum: 1, example: 20 },
+                    description: { type: 'string', example: 'A beautiful forest map' }
+                }
+            },
+            MapUpdate: {
+                type: 'object',
+                properties: {
+                    nom: { type: 'string', maxLength: 100, example: 'Updated Map' },
+                    largeur: { type: 'integer', minimum: 1, example: 25 },
+                    hauteur: { type: 'integer', minimum: 1, example: 25 },
+                    description: { type: 'string', example: 'Updated description' }
+                }
+            }
         }
     },
     security: [{ bearerAuth: [] }],
@@ -87,7 +120,7 @@ module.exports = {
         },
         '/api/personnages/{id}/xp': {
             patch: {
-                summary: 'Ajouter de l’XP',
+                summary: 'Ajouter de l XP',
                 tags: ['Personnages'],
                 parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
                 responses: { 200: { description: 'MAJ' } }
@@ -107,7 +140,55 @@ module.exports = {
                 tags: ['Combats'],
                 responses: { 200: { description: 'Résultat' } }
             }
+        },
+        // MAP CRUD 
+        '/api/maps': {
+            get: {
+                summary: 'Liste des cartes',
+                tags: ['Maps'],
+                responses: { 200: { description: 'OK' } }
+            },
+            post: {
+                summary: 'Créer une carte',
+                tags: ['Maps'],
+                requestBody: {
+                    required: true,
+                    content: {
+                        'application/json': {
+                            schema: { $ref: '#/components/schemas/MapInput' }
+                        }
+                    }
+                },
+                responses: { 201: { description: 'Créé' } }
+            }
+        },
+        '/api/maps/{id}': {
+            get: {
+                summary: 'Récupérer une carte par ID',
+                tags: ['Maps'],
+                parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+                responses: { 200: { description: 'OK' } }
+            },
+            put: {
+                summary: 'Mettre à jour une carte',
+                tags: ['Maps'],
+                parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+                requestBody: {
+                    required: true,
+                    content: {
+                        'application/json': {
+                            schema: { $ref: '#/components/schemas/MapUpdate' }
+                        }
+                    }
+                },
+                responses: { 200: { description: 'MAJ' } }
+            },
+            delete: {
+                summary: 'Supprimer une carte',
+                tags: ['Maps'],
+                parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+                responses: { 200: { description: 'Supprimé' } }
+            }
         }
     }
 };
-
