@@ -102,19 +102,18 @@ exports.delete =  async (req, res) => {
 
 exports.lancerSort = async (req, res) => {
     try {
-        const { sortId, utilisateurId, cibleId } = req.body;
         
-        if (!sortId || !utilisateurId || !cibleId) {
+        if (!req.body.sortId || !req.body.utilisateurId || !req.body.cibleId) {
             return res.status(400).json({ error: "sortId, utilisateurId et cibleId sont requis" });
         }
         
-        const sort = await Sort.findByPk(sortId);
+        const sort = await Sort.findByPk(req.body.sortId);
         if (!sort) {
             return res.status(404).json({ error: "Sort non trouvé" });
         }
         
-        const utilisateur = await Personnage.findByPk(utilisateurId);
-        const cible = await Personnage.findByPk(cibleId);
+        const utilisateur = await Personnage.findByPk(req.body.utilisateurId);
+        const cible = await Personnage.findByPk(req.body.cibleId);
         
         if (!utilisateur || !cible) {
             return res.status(404).json({ error: "Personnage non trouvé" });
@@ -140,19 +139,17 @@ exports.lancerSort = async (req, res) => {
 }
 
 exports.finCombat = async (req, res) => {
-    try {
-        const { vainqueurId, experienceGagnee } = req.body;
-        
-        if (!vainqueurId) {
+    try {   
+        if (!req.body.vainqueurId) {
             return res.status(400).json({ error: "vainqueurId requis" });
         }
         
-        const vainqueur = await Personnage.findByPk(vainqueurId);
-        if (!vainqueur) {
+        const vainqueur = await Personnage.findByPk(req.body.vainqueurId);
+        if (!req.body.vainqueur) {
             return res.status(404).json({ error: "Personnage non trouvé" });
         }
         
-        const xp = experienceGagnee || 100;
+        const xp = req.body.experienceGagnee || 100;
         vainqueur.xp += xp;
         
         applyLeveling(vainqueur);
