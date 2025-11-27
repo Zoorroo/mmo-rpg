@@ -6,6 +6,7 @@ const Joueur = require('../module/joueur/joueur.model');
 const TypePersonnage = require('../module/typePersonnage/typePersonnage.model');
 const Map = require('../module/map/map.model');
 const Case = require('../module/case/case.model');
+const Sort = require('../module/sort/sort.model');
 
 const seed = async () => {
     await connect();
@@ -62,6 +63,26 @@ const seed = async () => {
             }
         }
         await Case.bulkCreate(cases);
+    }
+
+    const baseSorts = [
+        { nom: 'Coup d\'épée', description: 'Attaque de base au corps à corps', puissance: 25, type: 'physique', niveauMinimum: 1 },
+        { nom: 'Boule de feu', description: 'Projectile enflammé', puissance: 35, type: 'feu', niveauMinimum: 2 },
+        { nom: 'Trait de glace', description: 'Lance de glace perçante', puissance: 30, type: 'glace', niveauMinimum: 2 },
+        { nom: 'Éclair', description: 'Décharge électrique rapide', puissance: 40, type: 'foudre', niveauMinimum: 3 },
+        { nom: 'Tir à l\'arc', description: 'Flèche précise', puissance: 28, type: 'physique', niveauMinimum: 1 },
+        { nom: 'Soin mineur', description: 'Restaure des points de vie', puissance: -20, type: 'soin', niveauMinimum: 1 },
+        { nom: 'Frappe lourde', description: 'Coup puissant mais lent', puissance: 50, type: 'physique', niveauMinimum: 4 },
+        { nom: 'Météore', description: 'Invoque une pluie de météores', puissance: 70, type: 'feu', niveauMinimum: 5 },
+        { nom: 'Bouclier de terre', description: 'Protection temporaire', puissance: -30, type: 'terre', niveauMinimum: 3 },
+        { nom: 'Rafale de vent', description: 'Attaque de zone', puissance: 45, type: 'air', niveauMinimum: 4 }
+    ];
+
+    for (const sort of baseSorts) {
+        await Sort.findOrCreate({
+            where: { nom: sort.nom },
+            defaults: sort
+        });
     }
 
     console.log('Seed terminé');
